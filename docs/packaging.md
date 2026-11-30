@@ -127,12 +127,14 @@ npm run package:build-assets
 - 查看当前版本、最新版本、发布时间和 Release Notes。
 - 手动检查更新。
 - 下载更新并显示百分比、已下载大小和速度。
-- 下载完成后重启并安装。
+- macOS 下载完成后打开 DMG 手动覆盖安装；Windows/Linux 下载完成后重启并安装。
 - 打开对应的 GitHub Release 页面。
 
-自动更新要求 GitHub Release 可被客户端匿名读取。仓库保持私有时，安装后的客户端无法完成版本检测，除非另行部署带鉴权的更新服务。macOS 自动更新还要求应用使用 Developer ID 签名并完成 notarization；Windows 正式分发建议使用 Authenticode 签名。
+自动更新要求 GitHub Release 可被客户端匿名读取。仓库保持私有时，安装后的客户端无法完成版本检测，除非另行部署带鉴权的更新服务。
 
-如果 macOS 点击“重启并更新”后出现 `Code signature ... did not pass validation`，通常是因为安装包或更新包使用了 ad-hoc/Apple Development 签名，或者两者签名身份不一致。当前应用和更新包必须使用同一个 `Developer ID Application` 证书签名，并完成 notarization。Release 工作流会在 macOS 签名 secrets 缺失时直接失败，避免发布无法安装更新的产物。
+macOS 不使用 Squirrel 自动覆盖安装：应用会下载与当前 CPU 架构匹配的 DMG、校验 SHA-512，下载完成后由“打开安装包”按钮打开 DMG，用户将 Docly Agent 拖入 Applications 覆盖安装。该流程不要求 Developer ID，但未签名应用首次安装时仍可能需要执行 `xattr -cr "/Applications/Docly Agent.app"`。Windows/Linux 继续使用 `electron-updater` 自动下载和安装；Windows 正式分发建议使用 Authenticode 签名。
+
+如果旧版 macOS 客户端点击“重启并更新”后出现 `Code signature ... did not pass validation`，说明该客户端仍在调用 Squirrel 自动安装。需要手动安装包含 DMG 手动更新流程的新版本后，后续更新才会使用新流程。
 
 ## 平台约束
 
