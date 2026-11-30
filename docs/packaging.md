@@ -132,6 +132,8 @@ npm run package:build-assets
 
 自动更新要求 GitHub Release 可被客户端匿名读取。仓库保持私有时，安装后的客户端无法完成版本检测，除非另行部署带鉴权的更新服务。macOS 自动更新还要求应用使用 Developer ID 签名并完成 notarization；Windows 正式分发建议使用 Authenticode 签名。
 
+如果 macOS 点击“重启并更新”后出现 `Code signature ... did not pass validation`，通常是因为安装包或更新包使用了 ad-hoc/Apple Development 签名，或者两者签名身份不一致。当前应用和更新包必须使用同一个 `Developer ID Application` 证书签名，并完成 notarization。Release 工作流会在 macOS 签名 secrets 缺失时直接失败，避免发布无法安装更新的产物。
+
 ## 平台约束
 
 - macOS 包必须在 macOS 上构建；Windows 和 Linux 无法生成可签名的 macOS 应用。
