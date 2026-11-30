@@ -69,7 +69,7 @@ npm run package:mac:signed
 
 ## GitHub 自动打包与发布
 
-`.github/workflows/release.yml` 在推送 `v*` tag 时自动构建 macOS、Windows 和 Linux 产物，并发布到 GitHub Release。也可以在 Actions 页面手动触发并填写已存在的 tag。
+`.github/workflows/release.yml` 在推送 `v*` tag 时自动构建 macOS、Windows 和 Linux 产物，并发布到 `Code4Bug/docly-agent-public` 的 GitHub Release。也可以在 Actions 页面手动触发并填写已存在的 tag。
 
 ```bash
 git tag v0.1.6
@@ -112,12 +112,15 @@ npm run package:build-assets
 | `MAC_CSC_LINK` / `MAC_CSC_KEY_PASSWORD` | Developer ID Application 证书及密码 |
 | `WIN_CSC_LINK` / `WIN_CSC_KEY_PASSWORD` | Windows Authenticode 证书及密码 |
 | `APPLE_ID` / `APPLE_APP_SPECIFIC_PASSWORD` / `APPLE_TEAM_ID` | Apple notarization 凭证 |
+| `PUBLIC_RELEASE_TOKEN` | 对 `Code4Bug/docly-agent-public` 拥有 Contents 写权限的 PAT |
 
 签名 secrets 为空时仍可生成未签名安装包，但不应作为正式更新源。
 
+`GITHUB_TOKEN` 只能写入当前仓库，无法跨仓库发布 Release，因此必须配置 `PUBLIC_RELEASE_TOKEN`。该 PAT 至少需要 `Code4Bug/docly-agent-public` 的 `Contents: Read and write` 权限。
+
 ## 自动更新
 
-应用使用 `electron-updater` 读取 GitHub Release 的 `latest*.yml`，在正式安装版启动 15 秒后自动检测一次，此后每 4 小时检测一次。检测到新版本时只展示信息，不自动消耗流量下载。
+应用使用 `electron-updater` 读取 `Code4Bug/docly-agent-public` GitHub Release 的 `latest*.yml`，在正式安装版启动 15 秒后自动检测一次，此后每 4 小时检测一次。检测到新版本时只展示信息，不自动消耗流量下载。
 
 “设置 > 关于 > 软件更新”支持：
 

@@ -341,7 +341,7 @@ npm run package:linux
 
 完整目标矩阵、构建前置依赖和签名说明见 [docs/packaging.md](docs/packaging.md)。
 
-推送与 `package.json` 版本一致的 `v*` tag 会触发 GitHub Actions 三端自动打包与 Release 发布；应用内更新检测、下载进度和签名要求同样见该文档。
+推送与 `package.json` 版本一致的 `v*` tag 会触发 GitHub Actions 三端自动打包，并将产物发布到 [Code4Bug/docly-agent-public](https://github.com/Code4Bug/docly-agent-public/releases)；应用内更新检测也从该仓库读取。下载进度和签名要求见该文档。
 
 ### macOS 安装说明
 
